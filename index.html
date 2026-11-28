@@ -57,7 +57,8 @@ button{font-family:inherit;border:none;cursor:pointer;background:none}
 .panel .pBtn{display:block;width:100%;padding:16px;margin:10px 0;border-radius:18px;background:#FFD93D;font-size:20px;font-weight:700;color:#333}
 .panel .pBtn.gray{background:#F1F3F5}
 #celebrate{background:rgba(255,247,224,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);flex-direction:column}
-.celCard{background:#fff;border-radius:36px;padding:36px 44px 32px;display:flex;flex-direction:column;align-items:center;box-shadow:0 18px 44px rgba(230,126,34,.28);animation:cardIn .45s cubic-bezier(.2,1.6,.4,1)}
+.celCard{position:relative;background:#fff;border-radius:36px;padding:36px 44px 32px;display:flex;flex-direction:column;align-items:center;box-shadow:0 18px 44px rgba(230,126,34,.28);animation:cardIn .45s cubic-bezier(.2,1.6,.4,1)}
+.celClose{position:absolute;top:8px;right:12px;font-size:24px;color:#BBB;padding:8px;line-height:1}
 @keyframes cardIn{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
 .starBadge{width:190px;height:190px}
 .starBadge svg{width:100%;height:100%;filter:drop-shadow(0 10px 14px rgba(245,158,11,.45));animation:starSway 1.8s ease-in-out infinite}
@@ -118,6 +119,7 @@ button{font-family:inherit;border:none;cursor:pointer;background:none}
 
 <div class="overlay" id="celebrate">
   <div class="celCard">
+    <button class="celClose" id="btnCelClose" aria-label="关闭">✕</button>
     <div class="starBadge"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE259"/><stop offset="1" stop-color="#FF9F1C"/></linearGradient></defs><path d="M100 8 L124 72 L192 74 L138 116 L156 184 L100 146 L44 184 L62 116 L8 74 L76 72 Z" fill="url(#goldGrad)" stroke="#F08C00" stroke-width="6" stroke-linejoin="round"/><ellipse cx="76" cy="66" rx="15" ry="8" transform="rotate(-24 76 66)" fill="rgba(255,255,255,.55)"/></svg></div>
     <button class="nextBtn" id="btnNext">再来一张 ➡️</button>
   </div>
@@ -171,7 +173,7 @@ function smile(c,x,y,r){c.beginPath();c.arc(x,y,r,0.15*Math.PI,0.85*Math.PI);c.s
 
 /* ---------- full-colour pictures (drawn in 1000x750 space) ---------- */
 const PICS=[
-{id:'wukong',name:'孙悟空',draw(c){ // somersault cloud
+{id:'wukong',name:'孙悟空',img:'img/wukong.jpg?v=2',line:'img/wukong-line.jpg?v=2',draw(c){ // somersault cloud
   ellipse(c,500,640,300,62,'#fff','#BDE0FE',6);ellipse(c,330,615,120,45,'#fff','#BDE0FE',6);ellipse(c,680,615,130,48,'#fff','#BDE0FE',6);
   line(c,690,180,860,470,'#FFC300',26);circle(c,872,486,26,'#C77D0A');circle(c,678,164,26,'#C77D0A');
   c.beginPath();c.arc(628,545,52,Math.PI*0.4,Math.PI*1.7);c.strokeStyle='#C77D0A';c.lineWidth=17;c.lineCap='round';c.stroke(); // curly tail
@@ -186,7 +188,7 @@ const PICS=[
   eye(c,462,238,13);eye(c,538,238,13);ellipse(c,500,282,16,11,'#E5989B');smile(c,500,282,42);
   line(c,448,505,410,610,'#6A4C93',30);line(c,552,505,590,610,'#6A4C93',30); // legs
 }},
-{id:'bajie',name:'猪八戒',draw(c){
+{id:'bajie',name:'猪八戒',img:'img/bajie.jpg?v=2',line:'img/bajie-line.jpg?v=2',draw(c){
   ellipse(c,500,648,280,55,'#E7F9EE','#BDE0FE',5);
   rect(c,390,360,220,180,80,'#4D96FF');circle(c,500,470,86,'#FFC8DD');circle(c,500,478,10,'#E64980'); // body + belly + navel
   ellipse(c,318,205,64,105,'#FFAFCC','#E64980',6,-0.5);ellipse(c,682,205,64,105,'#FFAFCC','#E64980',6,0.5); // big ears
@@ -312,7 +314,7 @@ const PICS=[
   line(c,452,232,438,262,'#E36414',9);line(c,500,222,500,254,'#E36414',9);line(c,548,232,562,262,'#E36414',9); // forehead stripes
   line(c,300,600,250,668,'#E36414',16);circle(c,238,682,24,'#FF9F1C','#E36414',6); // tail tuft hint bottom-left
 }},
-{id:'plane',name:'飞机',draw(c){
+{id:'plane',name:'飞机',img:'img/plane.jpg?v=2',line:'img/plane-line.jpg?v=2',draw(c){
   ellipse(c,180,150,90,34,'#fff','#BDE0FE',5);ellipse(c,800,120,110,38,'#fff','#BDE0FE',5); // clouds
   rect(c,140,330,660,120,60,'#4D96FF','#1D3557',9); // fuselage
   poly(c,[[790,345],[905,390],[790,435]],'#FF595E','#C9184A',8); // nose cone right? tail side
@@ -332,7 +334,7 @@ const PICS=[
   poly(c,[[455,600],[500,735],[545,600]],'#FFD93D','#E36414',7);poly(c,[[472,600],[500,690],[528,600]],'#FF6B9D'); // flame
   rect(c,408,520,184,26,10,'#FFD93D','#E36414',5); // stripe
 }},
-{id:'crab',name:'螃蟹',draw(c){
+{id:'crab',name:'螃蟹',img:'img/crab.jpg?v=2',line:'img/crab-line.jpg?v=2',draw(c){
   ellipse(c,500,700,440,36,'#FFE5A0','#E9C46A',5); // sand
   const leg=(pts)=>{c.beginPath();c.moveTo(pts[0][0],pts[0][1]);c.lineTo(pts[1][0],pts[1][1]);c.lineTo(pts[2][0],pts[2][1]);c.strokeStyle='#D9480F';c.lineWidth=21;c.lineCap='round';c.lineJoin='round';c.stroke()};
   leg([[320,420],[195,385],[120,465]]);leg([[305,480],[170,480],[105,565]]);leg([[320,540],[200,565],[140,655]]); // left walking legs (bent)
@@ -430,6 +432,31 @@ const PICS=[
   ellipse(c,175,625,145,58,'#fff','#BDE0FE',6);ellipse(c,825,625,145,58,'#fff','#BDE0FE',6);
   circle(c,500,130,58,'#FFD93D','#FF9F1C',7);eye(c,480,122,9);eye(c,520,122,9);smile(c,500,132,24);
 }}];
+/* ---------- illustrated pics (generated artwork) ---------- */
+PICS.sort((a,b)=>(b.img?1:0)-(a.img?1:0)); // illustrated pics first
+const IMGS={};
+function loadImg(src){if(!IMGS[src]){const im=new Image();im.src=src;IMGS[src]=im}return IMGS[src]}
+PICS.forEach(p=>{if(p.img){loadImg(p.img);loadImg(p.line)}});
+function fitRect(im){const s=Math.min(W/im.naturalWidth,H/im.naturalHeight);const w=im.naturalWidth*s,h=im.naturalHeight*s;return{x:(W-w)/2,y:(H-h)/2,w,h}}
+let colorMask=null; // for illustrated pics, tracing becomes colouring-in
+function buildMask(im){
+  const gw=100,gh=75,cv=document.createElement('canvas');cv.width=gw;cv.height=gh;const c=cv.getContext('2d');
+  c.fillStyle='#fff';c.fillRect(0,0,gw,gh);const r=fitRect(im);c.drawImage(im,r.x/10,r.y/10,r.w/10,r.h/10);
+  const d=c.getImageData(0,0,gw,gh).data,mask=new Uint8Array(gw*gh);let total=0;const quad=[0,0,0,0];
+  for(let y=0;y<gh;y++)for(let x=0;x<gw;x++){const i=(y*gw+x)*4;if(!(d[i]>242&&d[i+1]>242&&d[i+2]>242)){mask[y*gw+x]=1;total++;quad[(y>=gh/2?2:0)+(x>=gw/2?1:0)]++}}
+  colorMask={mask,total,quad,gw,gh};
+}
+function checkColoring(){
+  if(celebrated||!colorMask||!colorMask.total)return;
+  const{gw,gh,mask,total,quad}=colorMask;
+  const cv=document.createElement('canvas');cv.width=gw;cv.height=gh;const c=cv.getContext('2d');c.drawImage(drawC,0,0,gw,gh);
+  const d=c.getImageData(0,0,gw,gh).data;let covered=0;const qc=[0,0,0,0];
+  for(let y=0;y<gh;y++)for(let x=0;x<gw;x++){const idx=y*gw+x;if(mask[idx]&&d[idx*4+3]>0){covered++;qc[(y>=gh/2?2:0)+(x>=gw/2?1:0)]++}}
+  if(covered/total<0.5)return;
+  for(let q=0;q<4;q++){if(quad[q]>=150&&qc[q]/quad[q]<0.3)return}
+  celebrated=true;celebrate();
+}
+
 /* ---------- tracing guides: paths as point lists ---------- */
 function ptsCircle(x,y,r,a0=0,a1=Math.PI*2,n=40){const p=[];for(let i=0;i<=n;i++){const a=a0+(a1-a0)*i/n;p.push([x+Math.cos(a)*r,y+Math.sin(a)*r])}return p}
 function ptsEllipse(x,y,rx,ry,a0=0,a1=Math.PI*2,n=40,rot=0){const p=[];for(let i=0;i<=n;i++){const a=a0+(a1-a0)*i/n,ex=Math.cos(a)*rx,ey=Math.sin(a)*ry;p.push([x+ex*Math.cos(rot)-ey*Math.sin(rot),y+ex*Math.sin(rot)+ey*Math.cos(rot)])}return p}
@@ -471,7 +498,10 @@ const STAMPS=['⭐','❤️','🌸','🐱','🐰','🐵','🐷','🌈'];
 const homeEl=document.getElementById('home'),appEl=document.getElementById('app');
 const picStrip=document.getElementById('picStrip'),colorRow=document.getElementById('colorRow'),toolRow=document.getElementById('toolRow'),sizeRow=document.getElementById('sizeRow');
 
-PICS.forEach((p,i)=>{const b=document.createElement('button');b.className='picThumb'+(i===0?' sel':'');const cv=document.createElement('canvas');cv.width=200;cv.height=150;const cc=cv.getContext('2d');cc.fillStyle='#fff';cc.fillRect(0,0,200,150);cc.save();cc.scale(0.2,0.2);p.draw(cc);cc.restore();b.appendChild(cv);const nm=document.createElement('span');nm.className='nm';nm.textContent=p.name;b.appendChild(nm);b.onclick=()=>{picIdx=i;document.querySelectorAll('.picThumb').forEach((t,j)=>t.classList.toggle('sel',j===i));sndClick();setupCanvas()};picStrip.appendChild(b)});
+PICS.forEach((p,i)=>{const b=document.createElement('button');b.className='picThumb'+(i===0?' sel':'');const cv=document.createElement('canvas');cv.width=200;cv.height=150;const cc=cv.getContext('2d');cc.fillStyle='#fff';cc.fillRect(0,0,200,150);
+if(p.img){const im=loadImg(p.img);const drawT=()=>{cc.fillStyle='#fff';cc.fillRect(0,0,200,150);const s=Math.min(200/im.naturalWidth,150/im.naturalHeight);cc.drawImage(im,(200-im.naturalWidth*s)/2,(150-im.naturalHeight*s)/2,im.naturalWidth*s,im.naturalHeight*s)};if(im.complete&&im.naturalWidth)drawT();else im.onload=drawT}
+else{cc.save();cc.scale(0.2,0.2);p.draw(cc);cc.restore()}
+b.appendChild(cv);const nm=document.createElement('span');nm.className='nm';nm.textContent=p.name;b.appendChild(nm);b.onclick=()=>{picIdx=i;document.querySelectorAll('.picThumb').forEach((t,j)=>t.classList.toggle('sel',j===i));sndClick();setupCanvas()};picStrip.appendChild(b)});
 
 function addSizeSlider(parent){
   const wrap=document.createElement('div');wrap.className='sizeSlider';
@@ -507,11 +537,12 @@ function buildToolbar(){
 
 /* ---------- canvas setup ---------- */
 function setupCanvas(){
-  celebrated=false;undoStack=[];checkpoints=[];hitFlags=[];checkpointGroup=[];groupIndices=[];
+  celebrated=false;undoStack=[];checkpoints=[];hitFlags=[];checkpointGroup=[];groupIndices=[];colorMask=null;
   bx.fillStyle='#fff';bx.fillRect(0,0,W,H);dx.clearRect(0,0,W,H);
   const pic=PICS[picIdx];
   if(mode==='magic'){
-    pic.draw(bx);
+    if(pic.img){const im=loadImg(pic.img);const drawIt=()=>{bx.fillStyle='#fff';bx.fillRect(0,0,W,H);const r=fitRect(im);bx.drawImage(im,r.x,r.y,r.w,r.h)};if(im.complete&&im.naturalWidth)drawIt();else im.onload=()=>{if(PICS[picIdx]===pic&&mode==='magic')drawIt()}}
+    else pic.draw(bx);
     dx.save();dx.globalCompositeOperation='source-over';
     const g=dx.createLinearGradient(0,0,W,H);g.addColorStop(0,'#CDB4F6');g.addColorStop(1,'#FFC8DD');dx.fillStyle=g;dx.fillRect(0,0,W,H);
     dx.fillStyle='rgba(255,255,255,.75)';dx.font='90px sans-serif';
@@ -520,6 +551,12 @@ function setupCanvas(){
     for(let x=120;x<W;x+=260)for(let y=160;y<H;y+=260)dx.fillText('⭐',x,y);
     dx.restore();
   }else if(mode==='trace'){
+    if(pic.line){
+      const lim=loadImg(pic.line),cim=loadImg(pic.img);
+      const drawLine=()=>{bx.fillStyle='#fff';bx.fillRect(0,0,W,H);const r=fitRect(lim);bx.drawImage(lim,r.x,r.y,r.w,r.h)};
+      if(lim.complete&&lim.naturalWidth)drawLine();else lim.onload=()=>{if(PICS[picIdx]===pic&&mode==='trace')drawLine()};
+      if(cim.complete&&cim.naturalWidth)buildMask(cim);else cim.onload=()=>{if(PICS[picIdx]===pic&&mode==='trace')buildMask(cim)};
+    }else{
     const paths=tracePaths(pic.id);
     bx.save();bx.strokeStyle='#C7CEDA';bx.lineWidth=13;bx.setLineDash([26,20]);bx.lineCap='round';bx.lineJoin='round';
     paths.forEach((p,gi)=>{bx.beginPath();p.forEach((pt,i)=>i?bx.lineTo(pt[0],pt[1]):bx.moveTo(pt[0],pt[1]));bx.stroke();
@@ -531,6 +568,7 @@ function setupCanvas(){
         for(let s=1;s<=sub;s++)pushPt(x0+(x1-x0)*s/sub,y0+(y1-y0)*s/sub)}
       groupIndices.push(idxs)});
     bx.restore();
+    }
   }
   buildToolbar();
 }
@@ -578,6 +616,7 @@ function checkReveal(){
 }
 const OPTIONAL_GROUPS={wukong:[1],bajie:[3]}; // decorative details (golden hoop, pig nose) never block completion
 function checkTrace(){
+  if(colorMask){checkColoring();return}
   if(celebrated||!hitFlags.length)return;
   const opt=OPTIONAL_GROUPS[PICS[picIdx].id]||[];
   const reqIdx=[];groupIndices.forEach((idxs,gi)=>{if(!opt.includes(gi))reqIdx.push(...idxs)});
@@ -611,6 +650,7 @@ function celebrate(){
   for(let i=0;i<26;i++){const s=document.createElement('div');s.className='confetti';s.textContent=em[i%em.length];s.style.left=(Math.random()*96)+'vw';s.style.top='-40px';s.style.animationDuration=(1.4+Math.random()*1.6)+'s';celEl.appendChild(s);setTimeout(()=>s.remove(),3400)}
 }
 document.getElementById('btnNext').onclick=()=>{celEl.style.display='none';picIdx=(picIdx+1)%PICS.length;document.querySelectorAll('.picThumb').forEach((t,j)=>t.classList.toggle('sel',j===picIdx));setupCanvas()};
+document.getElementById('btnCelClose').onclick=()=>{celEl.style.display='none';sndClick()};
 
 /* ---------- navigation ---------- */
 function resizeStage(){const wrap=document.getElementById('canvasWrap'),stage=document.getElementById('stage');if(!wrap||!stage)return;const aw=wrap.clientWidth,ah=wrap.clientHeight;if(!aw||!ah)return;let w=aw,h=w*0.75;if(h>ah){h=ah;w=h/0.75}stage.style.width=w+'px';stage.style.height=h+'px'}
