@@ -216,23 +216,23 @@ const PICS=[
   c.beginPath();c.arc(520,375,105,-1.1,1.1);c.strokeStyle='#FFD93D';c.lineWidth=26;c.stroke();
   circle(c,180,180,26,'#BDE0FE','#4D96FF',5);circle(c,120,280,18,'#BDE0FE','#4D96FF',5);circle(c,205,95,15,'#BDE0FE','#4D96FF',5);
 }},
-{id:'flower',name:'花',draw(c){
+{id:'flower',name:'花',img:'img/flower.jpg',line:'img/flower-line.jpg',draw(c){
   line(c,500,430,500,680,'#2B9348',22);ellipse(c,425,585,62,30,'#6BCB77',null,0,0.6);ellipse(c,578,625,62,30,'#6BCB77',null,0,-0.6);
   for(let i=0;i<6;i++){const a=i*Math.PI/3;ellipse(c,500+Math.cos(a)*118,285+Math.sin(a)*118,72,72,'#FF8FAB','#E64980',6)}
   circle(c,500,285,82,'#FFD93D','#E36414',7);eye(c,472,272,11);eye(c,528,272,11);smile(c,500,288,34);
 }},
-{id:'sun',name:'太阳',draw(c){
+{id:'sun',name:'太阳',img:'img/sun.jpg',line:'img/sun-line.jpg',draw(c){
   for(let i=0;i<8;i++){const a=i*Math.PI/4;line(c,500+Math.cos(a)*205,330+Math.sin(a)*205,500+Math.cos(a)*285,330+Math.sin(a)*285,'#FF9F1C',30)}
   circle(c,500,330,185,'#FFD93D','#FF9F1C',9);eye(c,440,310,16);eye(c,560,310,16);smile(c,500,338,62);circle(c,408,372,30,'#FFAFCC');circle(c,592,372,30,'#FFAFCC');
   ellipse(c,205,640,150,42,'#fff','#BDE0FE',5);ellipse(c,795,640,150,42,'#fff','#BDE0FE',5);
 }},
-{id:'apple',name:'苹果',draw(c){
+{id:'apple',name:'苹果',img:'img/apple.jpg',line:'img/apple-line.jpg',draw(c){
   line(c,500,215,512,130,'#8D6E63',20);ellipse(c,575,140,62,32,'#6BCB77',null,0,-0.5);
   circle(c,432,415,148,'#FF3B30','#C9184A',8);circle(c,568,415,148,'#FF3B30','#C9184A',8);ellipse(c,500,455,175,150,'#FF3B30');
   ellipse(c,408,340,38,62,'rgba(255,255,255,.55)');
   eye(c,455,420,14);eye(c,545,420,14);smile(c,500,428,44);
 }},
-{id:'house',name:'房子',draw(c){
+{id:'house',name:'房子',img:'img/house.jpg',line:'img/house-line.jpg',draw(c){
   rect(c,290,330,420,300,8,'#FFE29A','#E36414',9);
   poly(c,[[245,345],[500,155],[755,345]],'#FF595E','#C9184A',9);
   rect(c,450,470,100,160,10,'#8D6E63','#5F370E',7);circle(c,528,555,10,'#FFD93D');
@@ -240,7 +240,7 @@ const PICS=[
   circle(c,815,155,52,'#FFD93D','#FF9F1C',7);rect(c,0,628,1000,122,0,'#95D5B2');
   circle(c,180,480,42,'#FF8FAB');line(c,180,520,180,630,'#2B9348',10);circle(c,830,500,38,'#FFAFCC');line(c,830,535,830,630,'#2B9348',10);
 }},
-{id:'car',name:'小车',draw(c){
+{id:'car',name:'小车',img:'img/car.jpg',line:'img/car-line.jpg',draw(c){
   rect(c,0,600,1000,150,0,'#ADB5BD');line(c,60,675,940,675,'#fff',10);
   rect(c,185,415,630,130,42,'#4D96FF','#1D3557',9);
   poly(c,[[300,425],[385,300],[615,300],[705,425]],'#FF6B9D','#C9184A',9);
@@ -260,7 +260,7 @@ const PICS=[
   poly(c,[[300,448],[505,448],[488,505],[318,505]],'#FF595E');circle(c,402,482,17,'#FFD93D','#E36414',4); // collar + tag
   circle(c,600,480,34,'#BC6C25');circle(c,680,545,24,'#BC6C25'); // spots
 }},
-{id:'bird',name:'小鸟',draw(c){
+{id:'bird',name:'小鸟',img:'img/bird.jpg',line:'img/bird-line.jpg',draw(c){
   line(c,120,600,880,600,'#8D6E63',18);line(c,640,600,700,520,'#8D6E63',12); // branch
   ellipse(c,470,400,190,150,'#4D96FF','#1D3557',8,0.25); // body
   circle(c,610,265,105,'#74C0FC','#1D3557',8); // head
@@ -272,7 +272,7 @@ const PICS=[
   line(c,470,545,462,600,'#E36414',11);line(c,520,548,522,600,'#E36414',11); // legs
   circle(c,180,150,15,'#BDE0FE','#4D96FF',4);circle(c,250,105,11,'#BDE0FE','#4D96FF',4); // notes bubbles
 }},
-{id:'butterfly',name:'蝴蝶',draw(c){
+{id:'butterfly',name:'蝴蝶',img:'img/butterfly.jpg',line:'img/butterfly-line.jpg',draw(c){
   ellipse(c,330,300,165,105,'#FF8FAB','#C9184A',7,-0.5);ellipse(c,670,300,165,105,'#FF8FAB','#C9184A',7,0.5); // upper wings
   ellipse(c,355,490,125,85,'#CDB4F6','#6A4C93',7,0.5);ellipse(c,645,490,125,85,'#CDB4F6','#6A4C93',7,-0.5); // lower wings
   circle(c,300,290,34,'#FFD93D');circle(c,700,290,34,'#FFD93D');circle(c,345,480,22,'#fff');circle(c,655,480,22,'#fff'); // wing spots
@@ -283,7 +283,7 @@ const PICS=[
   circle(c,432,128,13,'#FF595E');circle(c,568,128,13,'#FF595E');
   circle(c,150,640,26,'#FFAFCC');circle(c,855,640,26,'#FF8FAB');circle(c,500,672,20,'#FFD93D'); // flowers dots
 }},
-{id:'turtle',name:'乌龟',draw(c){
+{id:'turtle',name:'乌龟',img:'img/turtle.jpg',line:'img/turtle-line.jpg',draw(c){
   ellipse(c,500,560,330,190,'#95D5B2','#2B9348',9); // shell bottom
   c.beginPath();c.ellipse(500,560,330,300,0,Math.PI,Math.PI*2);c.fillStyle='#6BCB77';c.fill();c.strokeStyle='#2B9348';c.lineWidth=9;c.stroke(); // dome
   c.beginPath();c.ellipse(500,520,190,160,0,Math.PI,Math.PI*2);c.strokeStyle='#2B9348';c.lineWidth=8;c.stroke();
@@ -304,7 +304,7 @@ const PICS=[
   eye(c,272,300,14);circle(c,215,382,20,'#FFAFCC');smile(c,300,392,30);
   circle(c,610,330,26,'#FFAFCC');circle(c,690,395,20,'#BDE0FE'); // body spots decor
 }},
-{id:'lion',name:'狮子',draw(c){
+{id:'lion',name:'狮子',img:'img/lion.jpg',line:'img/lion-line.jpg',draw(c){
   for(let i=0;i<12;i++){const a=i*Math.PI/6;circle(c,500+Math.cos(a)*215,360+Math.sin(a)*215,88,'#FF9F1C','#E36414',6)} // mane scallops
   circle(c,500,360,225,'#FF9F1C','#E36414',7);
   circle(c,408,168,42,'#FFD6A5','#E36414',6);circle(c,592,168,42,'#FFD6A5','#E36414',6); // ears
@@ -325,7 +325,7 @@ const PICS=[
   circle(c,845,390,17,'#FFD93D');rect(c,120,368,42,44,12,'#222'); // light + tail wheel block
   line(c,90,640,910,640,'#ADB5BD',10); // runway hint
 }},
-{id:'rocket',name:'火箭',draw(c){
+{id:'rocket',name:'火箭',img:'img/rocket.jpg',line:'img/rocket-line.jpg',draw(c){
   circle(c,180,140,10,'#FFD93D');circle(c,830,110,12,'#FFD93D');circle(c,760,230,9,'#FFAFCC');circle(c,140,300,9,'#BDE0FE');circle(c,860,420,10,'#FFD93D'); // stars
   poly(c,[[500,60],[592,240],[592,300],[408,300],[408,240]],'#FF595E','#C9184A',8); // nose
   rect(c,408,290,184,300,40,'#F1F3F5','#868E96',8); // body
@@ -349,7 +349,7 @@ const PICS=[
   smile(c,500,455,54);circle(c,408,468,25,'#FFAFCC');circle(c,592,468,25,'#FFAFCC');
   circle(c,500,398,12,'#FFD93D');circle(c,382,432,10,'#FFD93D');circle(c,618,432,10,'#FFD93D');
 }},
-{id:'octopus',name:'章鱼',draw(c){
+{id:'octopus',name:'章鱼',img:'img/octopus.jpg',line:'img/octopus-line.jpg',draw(c){
   circle(c,205,150,20,'#BDE0FE','#4D96FF',5);circle(c,140,250,14,'#BDE0FE','#4D96FF',5);circle(c,810,140,16,'#BDE0FE','#4D96FF',5);circle(c,865,240,12,'#BDE0FE','#4D96FF',5); // bubbles
   const tx=[330,415,500,585,670];tx.forEach((x,i)=>{c.beginPath();c.moveTo(x,470);c.quadraticCurveTo(x+(i%2?38:-38),580,x+(i%2?-25:25),640);c.strokeStyle='#B565D8';c.lineWidth=42;c.lineCap='round';c.stroke()}); // tentacles
   ellipse(c,500,320,195,185,'#C77DFF','#7B2CBF',9); // head
@@ -359,14 +359,14 @@ const PICS=[
   tx.forEach(x=>{circle(c,x+8,592,11,'#E0AAFF','#7B2CBF',3);circle(c,x-4,548,9,'#E0AAFF','#7B2CBF',3)}); // suckers
   poly(c,[[618,168],[690,128],[688,205]],'#FF595E','#C9184A',6);poly(c,[[618,168],[548,120],[540,198]],'#FF595E','#C9184A',6);circle(c,618,168,19,'#FF3B30','#C9184A',5); // red bow
 }},
-{id:'starfish',name:'海星',draw(c){
+{id:'starfish',name:'海星',img:'img/starfish.jpg',line:'img/starfish-line.jpg',draw(c){
   const pts=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?105:235;pts.push([500+Math.cos(a)*r,395+Math.sin(a)*r])}
   poly(c,pts,'#FF9F1C','#E36414',10);
   circle(c,440,330,14,'#FFD93D');circle(c,560,330,14,'#FFD93D');circle(c,500,520,16,'#FFD93D');circle(c,395,470,12,'#FFD93D');circle(c,605,470,12,'#FFD93D');circle(c,500,225,12,'#FFD93D'); // dots
   eye(c,468,385,13);eye(c,532,385,13);smile(c,500,395,36);circle(c,430,425,19,'#FFAFCC');circle(c,570,425,19,'#FFAFCC');
   ellipse(c,180,650,120,26,'#BDE0FE');ellipse(c,820,650,120,26,'#BDE0FE');ellipse(c,500,690,180,26,'#BDE0FE'); // water
 }},
-{id:'dolphin',name:'海豚',draw(c){
+{id:'dolphin',name:'海豚',img:'img/dolphin.jpg',line:'img/dolphin-line.jpg',draw(c){
   poly(c,[[705,330],[845,255],[830,345],[855,420],[720,415]],'#74C0FC','#1D3557',8); // tail fluke
   ellipse(c,470,400,265,112,'#74C0FC','#1D3557',9,-0.12); // body
   ellipse(c,455,448,215,62,'#E7F5FF',null,0,-0.12); // belly
@@ -379,7 +379,7 @@ const PICS=[
   c.beginPath();c.arc(560,640,80,Math.PI*1.15,Math.PI*1.85);c.strokeStyle='#4D96FF';c.lineWidth=11;c.stroke();
   c.beginPath();c.arc(790,605,55,Math.PI*1.15,Math.PI*1.85);c.strokeStyle='#4D96FF';c.lineWidth=11;c.stroke(); // waves
 }},
-{id:'shark',name:'鲨鱼',draw(c){
+{id:'shark',name:'鲨鱼',img:'img/shark.jpg',line:'img/shark-line.jpg',draw(c){
   poly(c,[[745,395],[890,290],[875,395],[895,495],[750,460]],'#5C7CFA','#364FC7',8); // tail
   ellipse(c,480,400,275,140,'#748FFC','#364FC7',9); // body
   ellipse(c,470,462,225,72,'#EDF2FF'); // belly
@@ -391,7 +391,7 @@ const PICS=[
   poly(c,[[222,462],[236,462],[229,486]],'#fff','#DEE2E6',3);poly(c,[[256,478],[270,478],[263,502]],'#fff','#DEE2E6',3);poly(c,[[292,476],[306,476],[299,500]],'#fff','#DEE2E6',3); // teeth
   circle(c,620,320,16,'#BDE0FE','#4D96FF',4);circle(c,680,255,12,'#BDE0FE','#4D96FF',4); // bubbles
 }},
-{id:'shell',name:'贝壳',draw(c){
+{id:'shell',name:'贝壳',img:'img/shell.jpg',line:'img/shell-line.jpg',draw(c){
   ellipse(c,500,690,430,34,'#FFE5D9'); // sand
   c.beginPath();c.ellipse(500,440,245,215,0,Math.PI,Math.PI*2);c.fillStyle='#FFC8DD';c.fill();c.strokeStyle='#E64980';c.lineWidth=9;c.stroke(); // fan
   for(let i=0;i<5;i++){const a=Math.PI+(i+0.5)*Math.PI/5;line(c,500,455,500+Math.cos(a)*238,440+Math.sin(a)*208,'#FF8FAB',10)} // ridges
@@ -401,7 +401,7 @@ const PICS=[
   circle(c,215,600,30,'#FFAFCC','#E64980',6);circle(c,790,610,24,'#CDB4F6','#6A4C93',6); // side shells
   poly(c,[[205,585],[215,560],[225,585]],'#E64980');poly(c,[[782,597],[790,575],[798,597]],'#6A4C93');
 }},
-{id:'seahorse',name:'海马',draw(c){
+{id:'seahorse',name:'海马',img:'img/seahorse.jpg',line:'img/seahorse-line.jpg',draw(c){
   circle(c,150,160,13,'#BDE0FE','#4D96FF',4);circle(c,855,180,16,'#BDE0FE','#4D96FF',4);circle(c,800,90,10,'#BDE0FE','#4D96FF',4); // bubbles
   ellipse(c,215,655,60,110,'#6BCB77','#2B9348',6,-0.3);ellipse(c,790,660,50,95,'#6BCB77','#2B9348',6,0.3); // seaweed
   c.beginPath();c.arc(430,590,60,0,Math.PI*1.6);c.strokeStyle='#FF9F1C';c.lineWidth=46;c.lineCap='round';c.stroke(); // tail curl
@@ -415,7 +415,7 @@ const PICS=[
   eye(c,568,242,12);circle(c,545,278,16,'#FFAFCC');smile(c,592,278,20);
   poly(c,[[600,330],[662,318],[628,382]],'#FFD93D','#E36414',5); // pectoral fin
 }},
-{id:'palm',name:'椰子树',draw(c){
+{id:'palm',name:'椰子树',img:'img/palm.jpg',line:'img/palm-line.jpg',draw(c){
   rect(c,0,655,1000,95,'#4D96FF'); // sea
   c.beginPath();c.arc(140,690,55,Math.PI,Math.PI*2);c.strokeStyle='#fff';c.lineWidth=8;c.stroke();c.beginPath();c.arc(420,700,70,Math.PI,Math.PI*2);c.strokeStyle='#fff';c.lineWidth=8;c.stroke();c.beginPath();c.arc(760,688,60,Math.PI,Math.PI*2);c.strokeStyle='#fff';c.lineWidth=8;c.stroke(); // waves
   ellipse(c,520,672,330,44,'#FFE5A0','#E9C46A',6); // sand island
@@ -426,7 +426,7 @@ const PICS=[
   circle(c,505,305,30,'#8D6E63','#5F370E',6);circle(c,555,318,26,'#8D6E63','#5F370E',6);circle(c,530,272,24,'#8D6E63','#5F370E',6); // coconuts
   circle(c,855,120,52,'#FFD93D','#FF9F1C',7);eye(c,838,112,8);eye(c,872,112,8);smile(c,855,120,22); // sun
 }},
-{id:'rainbow',name:'彩虹',draw(c){
+{id:'rainbow',name:'彩虹',img:'img/rainbow.jpg',line:'img/rainbow-line.jpg',draw(c){
   const cols=['#FF3B30','#FF9F1C','#FFD93D','#6BCB77','#4D96FF','#9B5DE5'];
   cols.forEach((col,i)=>{c.beginPath();c.arc(500,620,330-i*44,Math.PI,0);c.strokeStyle=col;c.lineWidth=42;c.stroke()});
   ellipse(c,175,625,145,58,'#fff','#BDE0FE',6);ellipse(c,825,625,145,58,'#fff','#BDE0FE',6);
