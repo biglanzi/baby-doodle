@@ -678,5 +678,6 @@ document.getElementById('btnCloseGallery').onclick=()=>galleryEl.style.display='
 document.addEventListener('gesturestart',e=>e.preventDefault());
 document.addEventListener('touchmove',e=>{if(e.target===drawC||e.target.closest('#canvasWrap'))e.preventDefault()},{passive:false});
 </script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}</script>
 </body>
 </html>
