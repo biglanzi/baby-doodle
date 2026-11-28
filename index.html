@@ -520,10 +520,10 @@ function addSizeSlider(parent){
   parent.appendChild(wrap);
 }
 function buildToolbar(){
-  colorRow.innerHTML='';toolRow.innerHTML='';sizeRow.innerHTML='';
+  colorRow.innerHTML='';sizeRow.innerHTML='';[...toolRow.children].forEach(ch=>{if(ch!==sizeRow)ch.remove()});
   if(mode==='magic'){
     colorRow.innerHTML='<div style="font-size:20px;color:#888">用手指涂开，看看藏着谁 👀</div>';
-    toolRow.style.display='none';
+    toolRow.style.display='flex';
     addSizeSlider(sizeRow);
     return;
   }
