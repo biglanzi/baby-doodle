@@ -199,7 +199,7 @@ const PICS=[
   line(c,700,330,700,540,'#8D6E63',16);for(let i=0;i<4;i++)line(c,652+i*32,330,652+i*32,392,'#ADB5BD',13);rect(c,640,318,124,20,8,'#8D6E63'); // rake
   line(c,398,420,300,500,'#FFC8DD',30);line(c,602,420,660,470,'#FFC8DD',30);
 }},
-{id:'cat',name:'小猫',draw(c){
+{id:'cat',name:'小猫',img:'img/cat.jpg',line:'img/cat-line.jpg',draw(c){
   poly(c,[[352,235],[382,105],[468,180]],'#FFAFCC','#222',7);poly(c,[[648,235],[618,105],[532,180]],'#FFAFCC','#222',7);
   circle(c,500,330,175,'#FFD93D');ellipse(c,500,600,150,80,'#FFD93D');
   c.beginPath();c.moveTo(630,640);c.quadraticCurveTo(790,620,795,480);c.strokeStyle='#FF9F1C';c.lineWidth=30;c.lineCap='round';c.stroke(); // tail
@@ -208,7 +208,7 @@ const PICS=[
   line(c,290,345,180,330,'#999',7);line(c,295,385,190,400,'#999',7);line(c,710,345,820,330,'#999',7);line(c,705,385,810,400,'#999',7);
   circle(c,408,385,24,'#FFAFCC');circle(c,592,385,24,'#FFAFCC');
 }},
-{id:'fish',name:'小鱼',draw(c){
+{id:'fish',name:'小鱼',img:'img/fish.jpg',line:'img/fish-line.jpg',draw(c){
   poly(c,[[690,375],[880,255],[880,495]],'#FF9F1C','#E36414',8);
   ellipse(c,455,375,245,155,'#FF6B9D','#C9184A',8);
   poly(c,[[430,235],[500,155],[565,240]],'#FFD93D','#E36414',7);
@@ -248,7 +248,7 @@ const PICS=[
   circle(c,330,548,66,'#333');circle(c,330,548,30,'#DEE2E6');circle(c,670,548,66,'#333');circle(c,670,548,30,'#DEE2E6');
   circle(c,790,455,18,'#FFD93D');circle(c,212,455,14,'#FF3B30');
 }},
-{id:'dog',name:'小狗',draw(c){
+{id:'dog',name:'小狗',img:'img/dog.jpg',line:'img/dog-line.jpg',draw(c){
   ellipse(c,520,520,240,130,'#F4A259','#BC6C25',8); // body
   line(c,735,470,835,385,'#BC6C25',34);line(c,835,385,860,350,'#BC6C25',20); // tail up
   rect(c,330,600,52,95,20,'#BC6C25');rect(c,640,600,52,95,20,'#BC6C25'); // legs
@@ -293,7 +293,7 @@ const PICS=[
   poly(c,[[178,545],[120,575],[182,600]],'#95D5B2','#2B9348',7); // tail
   ellipse(c,500,712,420,26,'#BDE0FE'); // water
 }},
-{id:'elephant',name:'大象',draw(c){
+{id:'elephant',name:'大象',img:'img/elephant.jpg',line:'img/elephant-line.jpg',draw(c){
   rect(c,300,520,58,150,20,'#ADB5BD','#6C757D',7);rect(c,430,520,58,150,20,'#ADB5BD','#6C757D',7);rect(c,600,520,58,150,20,'#ADB5BD','#6C757D',7); // legs
   ellipse(c,520,420,265,175,'#CED4DA','#6C757D',9); // body
   line(c,772,360,838,430,'#6C757D',17);circle(c,842,442,12,'#6C757D'); // tail
