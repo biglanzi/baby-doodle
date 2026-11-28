@@ -1,6 +1,6 @@
 // 宝宝涂鸦离线缓存：首次联网打开时把页面和全部图片存下来，之后没网（飞行模式）也能玩。
 // 改版时把 CACHE 版本号 +1，旧缓存会被清掉。
-const CACHE='doodle-v1';
+const CACHE='doodle-v2';
 const ASSETS=['/doodle/',
 '/doodle/img/apple-line.jpg?v=9',
 '/doodle/img/apple.jpg?v=9',
@@ -84,6 +84,7 @@ self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.add
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET')return;
+  if(e.request.mode==='navigate'){e.respondWith(fetch(e.request).then(res=>{const copy=res.clone();caches.open(CACHE).then(c=>c.put(e.request,copy)).catch(()=>{});return res}).catch(()=>caches.match('/doodle/')));return}
   e.respondWith(caches.match(e.request,{ignoreSearch:false}).then(hit=>hit||fetch(e.request).then(res=>{
     const copy=res.clone();
     caches.open(CACHE).then(c=>c.put(e.request,copy)).catch(()=>{});

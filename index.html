@@ -44,7 +44,7 @@ button{font-family:inherit;border:none;cursor:pointer;background:none}
 .sizeSlider{display:flex;align-items:center;gap:10px;background:#F8F9FA;border-radius:999px;padding:8px 14px;height:60px}
 .prevBox{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center}
 .sizeSlider .dotEnd{border-radius:50%;background:#868E96;flex:none}
-.sizeSlider input[type=range]{-webkit-appearance:none;appearance:none;width:min(36vw,300px);height:16px;border-radius:999px;background:linear-gradient(90deg,#FFE29A,#FF6B9D);outline:none;touch-action:pan-x}
+.sizeSlider input[type=range]{-webkit-appearance:none;appearance:none;width:min(22vw,210px);height:16px;border-radius:999px;background:linear-gradient(90deg,#FFE29A,#FF6B9D);outline:none;touch-action:pan-x}
 .sizeSlider input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:40px;height:40px;border-radius:50%;background:#fff;border:5px solid #FF6B9D;box-shadow:0 3px 8px rgba(0,0,0,.25);cursor:pointer}
 .sizeSlider input[type=range]::-moz-range-thumb{width:34px;height:34px;border-radius:50%;background:#fff;border:5px solid #FF6B9D;box-shadow:0 3px 8px rgba(0,0,0,.25);cursor:pointer}
 #sizePreview{border-radius:50%;background:#FF3B30;flex:none;border:2px solid rgba(0,0,0,.08)}
@@ -89,6 +89,7 @@ button{font-family:inherit;border:none;cursor:pointer;background:none}
   .celCard{padding:22px 30px 20px}
 }
 html,body{touch-action:none;overscroll-behavior:none}
+#sizeRow{display:flex;align-items:center;gap:6px;flex:0 0 auto}
 </style>
 </head>
 <body>
@@ -114,8 +115,7 @@ html,body{touch-action:none;overscroll-behavior:none}
   </div>
   <div id="toolbar">
     <div class="row" id="colorRow"></div>
-    <div class="row" id="sizeRow"></div>
-    <div class="row" id="toolRow"></div>
+    <div class="row" id="toolRow"><div id="sizeRow"></div></div>
   </div>
 </div>
 
