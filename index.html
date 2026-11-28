@@ -25,9 +25,10 @@ button{font-family:inherit;border:none;cursor:pointer;background:none}
 .bigBtn:active{transform:translateY(3px)}
 #picStrip{display:flex;gap:8px;overflow-x:auto;flex:1;padding:4px 2px;scrollbar-width:none}
 #picStrip::-webkit-scrollbar{display:none}
-.picThumb{width:68px;height:56px;min-width:68px;border-radius:14px;background:#fff;border:4px solid transparent;overflow:hidden;padding:0}
+.picThumb{width:68px;height:56px;min-width:68px;border-radius:14px;background:#fff;border:4px solid transparent;overflow:hidden;padding:0;display:flex;flex-direction:column}
 .picThumb.sel{border-color:#E64980}
-.picThumb canvas{width:100%;height:100%;display:block}
+.picThumb canvas{width:100%;flex:1;min-height:0;display:block}
+.picThumb .nm{font-size:10px;line-height:14px;height:14px;color:#888;text-align:center;flex:none}
 #canvasWrap{flex:1;position:relative;margin:10px;display:flex;align-items:center;justify-content:center;touch-action:none}
 #stage{position:relative;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.12);flex:none}
 #stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
@@ -332,17 +333,19 @@ const PICS=[
   rect(c,408,520,184,26,10,'#FFD93D','#E36414',5); // stripe
 }},
 {id:'crab',name:'螃蟹',draw(c){
-  line(c,300,470,170,540,'#E36414',22);line(c,295,520,185,610,'#E36414',22);line(c,320,560,230,660,'#E36414',22); // left legs
-  line(c,700,470,830,540,'#E36414',22);line(c,705,520,815,610,'#E36414',22);line(c,680,560,770,660,'#E36414',22); // right legs
-  circle(c,240,285,86,'#FF6B35','#E36414',8);poly(c,[[240,285],[318,238],[300,320]],'#FFF6EC'); // left claw + notch
-  circle(c,760,285,86,'#FF6B35','#E36414',8);poly(c,[[760,285],[682,238],[700,320]],'#FFF6EC'); // right claw
-  line(c,255,330,330,395,'#E36414',26);line(c,745,330,670,395,'#E36414',26); // claw arms
-  ellipse(c,500,450,235,125,'#FF6B35','#E36414',9); // body
-  line(c,455,345,448,285,'#E36414',15);line(c,545,345,552,285,'#E36414',15); // eye stalks
-  circle(c,448,268,30,'#fff');eye(c,448,268,17);circle(c,552,268,30,'#fff');eye(c,552,268,17);
-  smile(c,500,440,52);circle(c,415,455,24,'#FFAFCC');circle(c,585,455,24,'#FFAFCC');
-  circle(c,500,395,13,'#FFD93D');circle(c,390,420,10,'#FFD93D');circle(c,610,420,10,'#FFD93D'); // spots
-  ellipse(c,500,705,430,30,'#BDE0FE'); // water puddle
+  ellipse(c,500,700,440,36,'#FFE5A0','#E9C46A',5); // sand
+  const leg=(pts)=>{c.beginPath();c.moveTo(pts[0][0],pts[0][1]);c.lineTo(pts[1][0],pts[1][1]);c.lineTo(pts[2][0],pts[2][1]);c.strokeStyle='#D9480F';c.lineWidth=21;c.lineCap='round';c.lineJoin='round';c.stroke()};
+  leg([[320,420],[195,385],[120,465]]);leg([[305,480],[170,480],[105,565]]);leg([[320,540],[200,565],[140,655]]); // left walking legs (bent)
+  leg([[680,420],[805,385],[880,465]]);leg([[695,480],[830,480],[895,565]]);leg([[680,540],[800,565],[860,655]]); // right legs
+  line(c,370,370,272,272,'#D9480F',32);line(c,630,370,728,272,'#D9480F',32); // claw arms
+  const claw=(cx,cy,m)=>{c.beginPath();c.moveTo(cx,cy);c.arc(cx,cy,98,m+0.62,m-0.62+Math.PI*2);c.closePath();c.fillStyle='#FF6B35';c.fill();c.strokeStyle='#C1440E';c.lineWidth=8;c.stroke();circle(c,cx,cy,17,'#E8590C')};
+  claw(222,208,-0.85);claw(778,208,Math.PI+0.85); // big pincers (pac-man shape), mouths up-inward
+  ellipse(c,500,460,242,132,'#FF6B35','#C1440E',9); // body
+  c.beginPath();c.ellipse(500,415,185,80,0,Math.PI*1.12,Math.PI*1.88);c.strokeStyle='#E8590C';c.lineWidth=8;c.stroke(); // shell ridge
+  line(c,458,338,450,238,'#D9480F',17);line(c,542,338,550,238,'#D9480F',17); // tall eye stalks
+  circle(c,450,218,35,'#fff','#C1440E',6);eye(c,450,218,19);circle(c,550,218,35,'#fff','#C1440E',6);eye(c,550,218,19);
+  smile(c,500,455,54);circle(c,408,468,25,'#FFAFCC');circle(c,592,468,25,'#FFAFCC');
+  circle(c,500,398,12,'#FFD93D');circle(c,382,432,10,'#FFD93D');circle(c,618,432,10,'#FFD93D');
 }},
 {id:'octopus',name:'章鱼',draw(c){
   circle(c,205,150,20,'#BDE0FE','#4D96FF',5);circle(c,140,250,14,'#BDE0FE','#4D96FF',5);circle(c,810,140,16,'#BDE0FE','#4D96FF',5);circle(c,865,240,12,'#BDE0FE','#4D96FF',5); // bubbles
@@ -351,7 +354,8 @@ const PICS=[
   circle(c,395,255,20,'#E0AAFF');circle(c,600,235,15,'#E0AAFF');circle(c,545,185,12,'#E0AAFF'); // spots
   circle(c,432,330,27,'#fff');eye(c,432,332,16);circle(c,568,330,27,'#fff');eye(c,568,332,16);
   smile(c,500,368,40);circle(c,385,385,22,'#FFAFCC');circle(c,615,385,22,'#FFAFCC');
-  tx.forEach(x=>{circle(c,x+8,600,8,'#E0AAFF')}); // suckers hint
+  tx.forEach(x=>{circle(c,x+8,592,11,'#E0AAFF','#7B2CBF',3);circle(c,x-4,548,9,'#E0AAFF','#7B2CBF',3)}); // suckers
+  poly(c,[[618,168],[690,128],[688,205]],'#FF595E','#C9184A',6);poly(c,[[618,168],[548,120],[540,198]],'#FF595E','#C9184A',6);circle(c,618,168,19,'#FF3B30','#C9184A',5); // red bow
 }},
 {id:'starfish',name:'海星',draw(c){
   const pts=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?105:235;pts.push([500+Math.cos(a)*r,395+Math.sin(a)*r])}
@@ -366,7 +370,8 @@ const PICS=[
   ellipse(c,455,448,215,62,'#E7F5FF',null,0,-0.12); // belly
   poly(c,[[430,300],[505,215],[545,310]],'#74C0FC','#1D3557',8); // dorsal fin
   poly(c,[[420,485],[365,580],[470,530]],'#74C0FC','#1D3557',8); // flipper
-  poly(c,[[215,375],[120,405],[218,432]],'#74C0FC','#1D3557',7); // beak
+  poly(c,[[218,372],[92,402],[220,436]],'#74C0FC','#1D3557',7); // long beak
+  circle(c,760,205,11,'#BDE0FE','#4D96FF',4);circle(c,812,168,8,'#BDE0FE','#4D96FF',4);circle(c,712,160,8,'#BDE0FE','#4D96FF',4); // splash droplets
   eye(c,272,378,13);smile(c,255,408,34);circle(c,310,425,17,'#FFAFCC');
   c.beginPath();c.arc(330,610,60,Math.PI*1.15,Math.PI*1.85);c.strokeStyle='#4D96FF';c.lineWidth=11;c.lineCap='round';c.stroke();
   c.beginPath();c.arc(560,640,80,Math.PI*1.15,Math.PI*1.85);c.strokeStyle='#4D96FF';c.lineWidth=11;c.stroke();
@@ -396,15 +401,17 @@ const PICS=[
 }},
 {id:'seahorse',name:'海马',draw(c){
   circle(c,150,160,13,'#BDE0FE','#4D96FF',4);circle(c,855,180,16,'#BDE0FE','#4D96FF',4);circle(c,800,90,10,'#BDE0FE','#4D96FF',4); // bubbles
-  c.beginPath();c.arc(425,585,58,0,Math.PI*1.55);c.strokeStyle='#FF9F1C';c.lineWidth=42;c.lineCap='round';c.stroke(); // tail curl
-  poly(c,[[470,360],[385,420],[468,465]],'#E36414'); // dorsal fin
-  ellipse(c,520,430,98,148,'#FFB35C','#E36414',8,0.18); // body
-  for(let i=0;i<3;i++){c.beginPath();c.ellipse(520,365+i*62,86-i*8,95-i*6,0.18,0.5,2.4);c.strokeStyle='#E36414';c.lineWidth=7;c.stroke()} // belly stripes
-  circle(c,572,258,64,'#FFB35C','#E36414',8); // head
-  line(c,622,272,712,282,'#E36414',30);circle(c,716,283,17,'#FFB35C','#E36414',6); // snout
-  circle(c,545,190,13,'#FFD93D','#E36414',4);circle(c,578,182,15,'#FFD93D','#E36414',4);circle(c,608,196,12,'#FFD93D','#E36414',4); // coronet
-  eye(c,562,248,11);circle(c,540,282,15,'#FFAFCC');smile(c,585,282,20);
-  line(c,610,320,655,385,'#E36414',15); // little fin arm
+  ellipse(c,215,655,60,110,'#6BCB77','#2B9348',6,-0.3);ellipse(c,790,660,50,95,'#6BCB77','#2B9348',6,0.3); // seaweed
+  c.beginPath();c.arc(430,590,60,0,Math.PI*1.6);c.strokeStyle='#FF9F1C';c.lineWidth=46;c.lineCap='round';c.stroke(); // tail curl
+  for(let i=0;i<5;i++){const bx=448-i*4,by=330+i*52;poly(c,[[bx,by],[bx-52,by+22],[bx+2,by+34]],'#FF9F1C','#E36414',5)} // back spines
+  poly(c,[[478,345],[378,395],[472,452]],'#FFD93D','#E36414',6);line(c,462,368,404,398,'#E36414',6);line(c,464,398,410,420,'#E36414',6);line(c,466,424,424,442,'#E36414',6); // dorsal fin fan
+  ellipse(c,525,435,100,150,'#FFB35C','#E36414',8,0.15); // body (big belly)
+  for(let i=0;i<4;i++){c.beginPath();c.ellipse(528,352+i*58,88-i*7,98-i*5,0.15,0.45,2.35);c.strokeStyle='#E36414';c.lineWidth=7;c.stroke()} // belly segment stripes
+  circle(c,578,252,66,'#FFB35C','#E36414',8); // head
+  line(c,628,268,738,278,'#E36414',32);circle(c,744,279,19,'#FFB35C','#E36414',6); // long tube snout
+  line(c,540,196,522,158,'#E36414',9);line(c,566,188,562,146,'#E36414',9);line(c,592,190,604,150,'#E36414',9);line(c,614,202,640,168,'#E36414',9);circle(c,522,152,10,'#FFD93D');circle(c,562,140,10,'#FFD93D');circle(c,606,144,10,'#FFD93D');circle(c,644,162,10,'#FFD93D'); // coronet spikes
+  eye(c,568,242,12);circle(c,545,278,16,'#FFAFCC');smile(c,592,278,20);
+  poly(c,[[600,330],[662,318],[628,382]],'#FFD93D','#E36414',5); // pectoral fin
 }},
 {id:'palm',name:'椰子树',draw(c){
   rect(c,0,655,1000,95,'#4D96FF'); // sea
@@ -444,13 +451,13 @@ function tracePaths(id){
     case 'lion':return[ptsCircle(500,360,225),ptsCircle(500,360,168)];
     case 'plane':return[ptsEllipse(470,390,330,62),ptsLine(380,320,520,185,10),ptsLine(520,185,610,185,6),ptsLine(610,185,520,330,10),ptsLine(150,335,80,240,8),ptsLine(80,240,150,235,6),ptsLine(150,235,205,330,8)];
     case 'rocket':return[[...ptsLine(500,60,592,240,14),...ptsLine(592,240,592,590,18),...ptsLine(592,590,408,590,10),...ptsLine(408,590,408,240,18),...ptsLine(408,240,500,60,14)],ptsCircle(500,400,56)];
-    case 'crab':return[ptsEllipse(500,450,235,125),ptsCircle(240,285,86),ptsCircle(760,285,86)];
+    case 'crab':return[ptsEllipse(500,460,242,132),ptsCircle(222,208,98),ptsCircle(778,208,98)];
     case 'octopus':return[ptsEllipse(500,320,195,185),ptsLine(330,470,305,640,10),ptsLine(670,470,695,640,10)];
     case 'starfish':{const sp=[];for(let i=0;i<=10;i++){const a=-Math.PI/2+(i%10)*Math.PI/5,r=i%2?105:235;sp.push([500+Math.cos(a)*r,395+Math.sin(a)*r])}return[sp]}
     case 'dolphin':return[ptsEllipse(470,400,265,112,0,Math.PI*2,44,-0.12),[...ptsLine(430,300,505,215,8),...ptsLine(505,215,545,310,8)]];
     case 'shark':return[ptsEllipse(480,400,275,140),[...ptsLine(420,275,495,165,9),...ptsLine(495,165,545,285,9)],[...ptsLine(745,395,890,290,10),...ptsLine(890,290,875,395,8),...ptsLine(875,395,895,495,8),...ptsLine(895,495,750,460,10)]];
     case 'shell':return[ptsEllipse(500,440,245,215,Math.PI,Math.PI*2,40),ptsLine(415,462,585,462,10)];
-    case 'seahorse':return[ptsCircle(572,258,64),ptsEllipse(520,430,98,148,0,Math.PI*2,36,0.18),ptsCircle(425,585,58,0,Math.PI*1.55,26)];
+    case 'seahorse':return[ptsCircle(578,252,66),ptsEllipse(525,435,100,150,0,Math.PI*2,36,0.15),ptsCircle(430,590,60,0,Math.PI*1.6,26)];
     case 'palm':return[ptsLine(430,690,530,295,22),ptsLine(530,285,300,215,14),ptsLine(530,285,560,105,14),ptsLine(530,285,765,255,14)];
     case 'rainbow':return[ptsEllipse(500,620,330,330,Math.PI,Math.PI*2,36),ptsEllipse(500,620,242,242,Math.PI,Math.PI*2,30),ptsEllipse(500,620,154,154,Math.PI,Math.PI*2,24)];
     case 'wukong':return[ptsCircle(500,235,118),ptsEllipse(500,215,130,130,Math.PI*1.05,Math.PI*1.95,22),ptsLine(690,180,860,470,14)];
@@ -464,7 +471,7 @@ const STAMPS=['⭐','❤️','🌸','🐱','🐰','🐵','🐷','🌈'];
 const homeEl=document.getElementById('home'),appEl=document.getElementById('app');
 const picStrip=document.getElementById('picStrip'),colorRow=document.getElementById('colorRow'),toolRow=document.getElementById('toolRow'),sizeRow=document.getElementById('sizeRow');
 
-PICS.forEach((p,i)=>{const b=document.createElement('button');b.className='picThumb'+(i===0?' sel':'');const cv=document.createElement('canvas');cv.width=200;cv.height=150;const cc=cv.getContext('2d');cc.fillStyle='#fff';cc.fillRect(0,0,200,150);cc.save();cc.scale(0.2,0.2);p.draw(cc);cc.restore();b.appendChild(cv);b.onclick=()=>{picIdx=i;document.querySelectorAll('.picThumb').forEach((t,j)=>t.classList.toggle('sel',j===i));sndClick();setupCanvas()};picStrip.appendChild(b)});
+PICS.forEach((p,i)=>{const b=document.createElement('button');b.className='picThumb'+(i===0?' sel':'');const cv=document.createElement('canvas');cv.width=200;cv.height=150;const cc=cv.getContext('2d');cc.fillStyle='#fff';cc.fillRect(0,0,200,150);cc.save();cc.scale(0.2,0.2);p.draw(cc);cc.restore();b.appendChild(cv);const nm=document.createElement('span');nm.className='nm';nm.textContent=p.name;b.appendChild(nm);b.onclick=()=>{picIdx=i;document.querySelectorAll('.picThumb').forEach((t,j)=>t.classList.toggle('sel',j===i));sndClick();setupCanvas()};picStrip.appendChild(b)});
 
 function addSizeSlider(parent){
   const wrap=document.createElement('div');wrap.className='sizeSlider';
