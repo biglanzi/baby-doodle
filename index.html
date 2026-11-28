@@ -173,7 +173,7 @@ function smile(c,x,y,r){c.beginPath();c.arc(x,y,r,0.15*Math.PI,0.85*Math.PI);c.s
 
 /* ---------- full-colour pictures (drawn in 1000x750 space) ---------- */
 const PICS=[
-{id:'wukong',name:'孙悟空',img:'img/wukong.jpg?v=2',line:'img/wukong-line.jpg?v=2',draw(c){ // somersault cloud
+{id:'wukong',name:'孙悟空',img:'img/wukong.jpg?v=3',line:'img/wukong-line.jpg?v=3',draw(c){ // somersault cloud
   ellipse(c,500,640,300,62,'#fff','#BDE0FE',6);ellipse(c,330,615,120,45,'#fff','#BDE0FE',6);ellipse(c,680,615,130,48,'#fff','#BDE0FE',6);
   line(c,690,180,860,470,'#FFC300',26);circle(c,872,486,26,'#C77D0A');circle(c,678,164,26,'#C77D0A');
   c.beginPath();c.arc(628,545,52,Math.PI*0.4,Math.PI*1.7);c.strokeStyle='#C77D0A';c.lineWidth=17;c.lineCap='round';c.stroke(); // curly tail
@@ -188,7 +188,7 @@ const PICS=[
   eye(c,462,238,13);eye(c,538,238,13);ellipse(c,500,282,16,11,'#E5989B');smile(c,500,282,42);
   line(c,448,505,410,610,'#6A4C93',30);line(c,552,505,590,610,'#6A4C93',30); // legs
 }},
-{id:'bajie',name:'猪八戒',img:'img/bajie.jpg?v=2',line:'img/bajie-line.jpg?v=2',draw(c){
+{id:'bajie',name:'猪八戒',img:'img/bajie.jpg?v=3',line:'img/bajie-line.jpg?v=3',draw(c){
   ellipse(c,500,648,280,55,'#E7F9EE','#BDE0FE',5);
   rect(c,390,360,220,180,80,'#4D96FF');circle(c,500,470,86,'#FFC8DD');circle(c,500,478,10,'#E64980'); // body + belly + navel
   ellipse(c,318,205,64,105,'#FFAFCC','#E64980',6,-0.5);ellipse(c,682,205,64,105,'#FFAFCC','#E64980',6,0.5); // big ears
@@ -314,7 +314,7 @@ const PICS=[
   line(c,452,232,438,262,'#E36414',9);line(c,500,222,500,254,'#E36414',9);line(c,548,232,562,262,'#E36414',9); // forehead stripes
   line(c,300,600,250,668,'#E36414',16);circle(c,238,682,24,'#FF9F1C','#E36414',6); // tail tuft hint bottom-left
 }},
-{id:'plane',name:'飞机',img:'img/plane.jpg?v=2',line:'img/plane-line.jpg?v=2',draw(c){
+{id:'plane',name:'飞机',img:'img/plane.jpg?v=3',line:'img/plane-line.jpg?v=3',draw(c){
   ellipse(c,180,150,90,34,'#fff','#BDE0FE',5);ellipse(c,800,120,110,38,'#fff','#BDE0FE',5); // clouds
   rect(c,140,330,660,120,60,'#4D96FF','#1D3557',9); // fuselage
   poly(c,[[790,345],[905,390],[790,435]],'#FF595E','#C9184A',8); // nose cone right? tail side
@@ -334,7 +334,7 @@ const PICS=[
   poly(c,[[455,600],[500,735],[545,600]],'#FFD93D','#E36414',7);poly(c,[[472,600],[500,690],[528,600]],'#FF6B9D'); // flame
   rect(c,408,520,184,26,10,'#FFD93D','#E36414',5); // stripe
 }},
-{id:'crab',name:'螃蟹',img:'img/crab.jpg?v=2',line:'img/crab-line.jpg?v=2',draw(c){
+{id:'crab',name:'螃蟹',img:'img/crab.jpg?v=3',line:'img/crab-line.jpg?v=3',draw(c){
   ellipse(c,500,700,440,36,'#FFE5A0','#E9C46A',5); // sand
   const leg=(pts)=>{c.beginPath();c.moveTo(pts[0][0],pts[0][1]);c.lineTo(pts[1][0],pts[1][1]);c.lineTo(pts[2][0],pts[2][1]);c.strokeStyle='#D9480F';c.lineWidth=21;c.lineCap='round';c.lineJoin='round';c.stroke()};
   leg([[320,420],[195,385],[120,465]]);leg([[305,480],[170,480],[105,565]]);leg([[320,540],[200,565],[140,655]]); // left walking legs (bent)
@@ -435,7 +435,8 @@ const PICS=[
 /* ---------- illustrated pics (generated artwork) ---------- */
 PICS.sort((a,b)=>(b.img?1:0)-(a.img?1:0)); // illustrated pics first
 const IMGS={};
-function loadImg(src){if(!IMGS[src]){const im=new Image();im.src=src;IMGS[src]=im}return IMGS[src]}
+function loadImg(src){let e=IMGS[src];if(!e){const im=new Image();e=IMGS[src]={im,cbs:[]};im.onload=()=>{const cbs=e.cbs;e.cbs=[];cbs.forEach(f=>f())};im.onerror=()=>{e.cbs=[]};im.src=src}return e.im}
+function whenImg(src,fn){const im=loadImg(src);if(im.complete&&im.naturalWidth)fn();else IMGS[src].cbs.push(fn)}
 PICS.forEach(p=>{if(p.img){loadImg(p.img);loadImg(p.line)}});
 function fitRect(im){const s=Math.min(W/im.naturalWidth,H/im.naturalHeight);const w=im.naturalWidth*s,h=im.naturalHeight*s;return{x:(W-w)/2,y:(H-h)/2,w,h}}
 let colorMask=null; // for illustrated pics, tracing becomes colouring-in
@@ -499,7 +500,7 @@ const homeEl=document.getElementById('home'),appEl=document.getElementById('app'
 const picStrip=document.getElementById('picStrip'),colorRow=document.getElementById('colorRow'),toolRow=document.getElementById('toolRow'),sizeRow=document.getElementById('sizeRow');
 
 PICS.forEach((p,i)=>{const b=document.createElement('button');b.className='picThumb'+(i===0?' sel':'');const cv=document.createElement('canvas');cv.width=200;cv.height=150;const cc=cv.getContext('2d');cc.fillStyle='#fff';cc.fillRect(0,0,200,150);
-if(p.img){const im=loadImg(p.img);const drawT=()=>{cc.fillStyle='#fff';cc.fillRect(0,0,200,150);const s=Math.min(200/im.naturalWidth,150/im.naturalHeight);cc.drawImage(im,(200-im.naturalWidth*s)/2,(150-im.naturalHeight*s)/2,im.naturalWidth*s,im.naturalHeight*s)};if(im.complete&&im.naturalWidth)drawT();else im.onload=drawT}
+if(p.img){const im=loadImg(p.img);const drawT=()=>{cc.fillStyle='#fff';cc.fillRect(0,0,200,150);const s=Math.min(200/im.naturalWidth,150/im.naturalHeight);cc.drawImage(im,(200-im.naturalWidth*s)/2,(150-im.naturalHeight*s)/2,im.naturalWidth*s,im.naturalHeight*s)};whenImg(p.img,drawT)}
 else{cc.save();cc.scale(0.2,0.2);p.draw(cc);cc.restore()}
 b.appendChild(cv);const nm=document.createElement('span');nm.className='nm';nm.textContent=p.name;b.appendChild(nm);b.onclick=()=>{picIdx=i;document.querySelectorAll('.picThumb').forEach((t,j)=>t.classList.toggle('sel',j===i));sndClick();setupCanvas()};picStrip.appendChild(b)});
 
@@ -541,7 +542,7 @@ function setupCanvas(){
   bx.fillStyle='#fff';bx.fillRect(0,0,W,H);dx.clearRect(0,0,W,H);
   const pic=PICS[picIdx];
   if(mode==='magic'){
-    if(pic.img){const im=loadImg(pic.img);const drawIt=()=>{bx.fillStyle='#fff';bx.fillRect(0,0,W,H);const r=fitRect(im);bx.drawImage(im,r.x,r.y,r.w,r.h)};if(im.complete&&im.naturalWidth)drawIt();else im.onload=()=>{if(PICS[picIdx]===pic&&mode==='magic')drawIt()}}
+    if(pic.img){const im=loadImg(pic.img);const drawIt=()=>{bx.fillStyle='#fff';bx.fillRect(0,0,W,H);const r=fitRect(im);bx.drawImage(im,r.x,r.y,r.w,r.h)};whenImg(pic.img,()=>{if(PICS[picIdx]===pic&&mode==='magic')drawIt()})}
     else pic.draw(bx);
     dx.save();dx.globalCompositeOperation='source-over';
     const g=dx.createLinearGradient(0,0,W,H);g.addColorStop(0,'#CDB4F6');g.addColorStop(1,'#FFC8DD');dx.fillStyle=g;dx.fillRect(0,0,W,H);
@@ -554,8 +555,8 @@ function setupCanvas(){
     if(pic.line){
       const lim=loadImg(pic.line),cim=loadImg(pic.img);
       const drawLine=()=>{bx.fillStyle='#fff';bx.fillRect(0,0,W,H);const r=fitRect(lim);bx.drawImage(lim,r.x,r.y,r.w,r.h)};
-      if(lim.complete&&lim.naturalWidth)drawLine();else lim.onload=()=>{if(PICS[picIdx]===pic&&mode==='trace')drawLine()};
-      if(cim.complete&&cim.naturalWidth)buildMask(cim);else cim.onload=()=>{if(PICS[picIdx]===pic&&mode==='trace')buildMask(cim)};
+      whenImg(pic.line,()=>{if(PICS[picIdx]===pic&&mode==='trace')drawLine()});
+      whenImg(pic.img,()=>{if(PICS[picIdx]===pic&&mode==='trace')buildMask(cim)});
     }else{
     const paths=tracePaths(pic.id);
     bx.save();bx.strokeStyle='#C7CEDA';bx.lineWidth=13;bx.setLineDash([26,20]);bx.lineCap='round';bx.lineJoin='round';
