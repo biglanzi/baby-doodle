@@ -248,7 +248,7 @@ const PICS=[
   circle(c,330,548,66,'#333');circle(c,330,548,30,'#DEE2E6');circle(c,670,548,66,'#333');circle(c,670,548,30,'#DEE2E6');
   circle(c,790,455,18,'#FFD93D');circle(c,212,455,14,'#FF3B30');
 }},
-{id:'dog',name:'小狗',img:'img/dog.jpg?v=2',line:'img/dog-line.jpg?v=2',draw(c){
+{id:'dog',name:'小狗',img:'img/dog.jpg?v=3',line:'img/dog-line.jpg?v=2',draw(c){
   ellipse(c,520,520,240,130,'#F4A259','#BC6C25',8); // body
   line(c,735,470,835,385,'#BC6C25',34);line(c,835,385,860,350,'#BC6C25',20); // tail up
   rect(c,330,600,52,95,20,'#BC6C25');rect(c,640,600,52,95,20,'#BC6C25'); // legs
@@ -554,7 +554,7 @@ function setupCanvas(){
   }else if(mode==='trace'){
     if(pic.line){
       const lim=loadImg(pic.line),cim=loadImg(pic.img);
-      const drawLine=()=>{bx.fillStyle='#fff';bx.fillRect(0,0,W,H);const r=fitRect(lim);bx.drawImage(lim,r.x,r.y,r.w,r.h)};
+      const drawLine=()=>{bx.fillStyle='#fff';bx.fillRect(0,0,W,H);const r=fitRect(lim);bx.save();bx.globalAlpha=0.38;bx.drawImage(lim,r.x,r.y,r.w,r.h);bx.restore()};
       whenImg(pic.line,()=>{if(PICS[picIdx]===pic&&mode==='trace')drawLine()});
       whenImg(pic.img,()=>{if(PICS[picIdx]===pic&&mode==='trace')buildMask(cim)});
     }else{
