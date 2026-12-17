@@ -133,6 +133,7 @@ html,body{touch-action:none;overscroll-behavior:none}
 <div class="overlay" id="parentPanel">
   <div class="panel">
     <h2>家长角</h2>
+    <button class="pBtn" id="btnSavePhoto">📷 保存到相册</button>
     <button class="pBtn" id="btnSave">💾 保存这张画</button>
     <button class="pBtn" id="btnGallery">🖼️ 看画廊</button>
     <button class="pBtn" id="btnExport">📤 导出 PNG</button>
@@ -675,7 +676,21 @@ document.getElementById('btnCloseParent').onclick=()=>parentEl.style.display='no
 document.getElementById('btnSound').onclick=e=>{soundOn=!soundOn;e.target.textContent=soundOn?'🔊 声音：开':'🔇 声音：关';if(soundOn)sndClick()};
 function composite(){const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,W,H);c.drawImage(baseC,0,0);c.drawImage(drawC,0,0);return cv}
 document.getElementById('btnSave').onclick=()=>{try{const arr=JSON.parse(localStorage.getItem('doodleGallery')||'[]');arr.unshift(composite().toDataURL('image/jpeg',0.82));while(arr.length>20)arr.pop();localStorage.setItem('doodleGallery',JSON.stringify(arr));alert('保存好啦 💾')}catch(e){alert('画廊满了，先删几张旧的吧')}};
-document.getElementById('btnExport').onclick=()=>{const a=document.createElement('a');a.download='宝宝涂鸦.png';a.href=composite().toDataURL('image/png');a.click()};
+document.getElementById('btnSavePhoto').onclick=()=>{
+  const url=composite().toDataURL('image/png');
+  try{
+    const bin=atob(url.split(',')[1]);const arr=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+    const file=new File([arr],'开心来涂鸦.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      navigator.share({files:[file],title:'开心来涂鸦'}).catch(()=>{});
+      return;
+    }
+  }catch(e){}
+  const w=window.open('','_blank');
+  if(w){w.document.write('<title>长按保存到相册</title><body style="margin:0;background:#FFF7E0;text-align:center;font-family:sans-serif"><p style="padding:14px;font-size:18px">长按下面的图片，选「存储图像」就进相册啦</p><img src="'+url+'" style="max-width:100%"></body>');w.document.close()}
+};
+document.getElementById('btnExport').onclick=()=>{const a=document.createElement('a');a.download='开心来涂鸦.png';a.href=composite().toDataURL('image/png');a.click()};
 document.getElementById('btnGallery').onclick=()=>{parentEl.style.display='none';const grid=document.getElementById('galleryGrid');grid.innerHTML='';const arr=JSON.parse(localStorage.getItem('doodleGallery')||'[]');if(!arr.length)grid.innerHTML='<div class="empty">还没有保存的画</div>';arr.forEach((src,i)=>{const img=document.createElement('img');img.src=src;img.title='长按删除';let t=null;img.addEventListener('pointerdown',()=>{t=setTimeout(()=>{if(confirm('删掉这张画吗？')){arr.splice(i,1);localStorage.setItem('doodleGallery',JSON.stringify(arr));document.getElementById('btnGallery').click();galleryEl.style.display='flex'}},900)});['pointerup','pointerleave'].forEach(ev=>img.addEventListener(ev,()=>{if(t)clearTimeout(t)}));grid.appendChild(img)});galleryEl.style.display='flex'};
 document.getElementById('btnCloseGallery').onclick=()=>galleryEl.style.display='none';
 document.addEventListener('gesturestart',e=>e.preventDefault());
