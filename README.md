@@ -1,4 +1,4 @@
-# 开心来涂鸦 (Baby Doodle)
+# 涂鸦王 (Baby Doodle)
 
 给 3 岁宝宝的 iPad 网页涂鸦应用，单文件 HTML，无需构建、无需登录，浏览器打开 `index.html` 即玩。
 

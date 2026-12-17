@@ -8,8 +8,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#FFD93D">
-<title>开心来涂鸦</title>
-<meta name="apple-mobile-web-app-title" content="开心来涂鸦">
+<title>涂鸦王</title>
+<meta name="apple-mobile-web-app-title" content="涂鸦王">
 <link rel="apple-touch-icon" href="icon-180.png?v=3">
 <link rel="icon" type="image/png" href="icon-512.png?v=3">
 <style>
@@ -97,7 +97,7 @@ html,body{touch-action:none;overscroll-behavior:none}
 </head>
 <body>
 <div id="home">
-  <h1>🎨 开心来涂鸦</h1>
+  <h1>🎨 涂鸦王</h1>
   <button class="modeBtn" id="btnMagic"><span class="ic">🪄</span>魔法涂鸦</button>
   <button class="modeBtn" id="btnTrace"><span class="ic">✏️</span>跟着画</button>
   <button class="modeBtn" id="btnFree"><span class="ic">🌈</span>随便画</button>
@@ -681,16 +681,16 @@ document.getElementById('btnSavePhoto').onclick=()=>{
   try{
     const bin=atob(url.split(',')[1]);const arr=new Uint8Array(bin.length);
     for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
-    const file=new File([arr],'开心来涂鸦.png',{type:'image/png'});
+    const file=new File([arr],'涂鸦王.png',{type:'image/png'});
     if(navigator.canShare&&navigator.canShare({files:[file]})){
-      navigator.share({files:[file],title:'开心来涂鸦'}).catch(()=>{});
+      navigator.share({files:[file],title:'涂鸦王'}).catch(()=>{});
       return;
     }
   }catch(e){}
   const w=window.open('','_blank');
   if(w){w.document.write('<title>长按保存到相册</title><body style="margin:0;background:#FFF7E0;text-align:center;font-family:sans-serif"><p style="padding:14px;font-size:18px">长按下面的图片，选「存储图像」就进相册啦</p><img src="'+url+'" style="max-width:100%"></body>');w.document.close()}
 };
-document.getElementById('btnExport').onclick=()=>{const a=document.createElement('a');a.download='开心来涂鸦.png';a.href=composite().toDataURL('image/png');a.click()};
+document.getElementById('btnExport').onclick=()=>{const a=document.createElement('a');a.download='涂鸦王.png';a.href=composite().toDataURL('image/png');a.click()};
 document.getElementById('btnGallery').onclick=()=>{parentEl.style.display='none';const grid=document.getElementById('galleryGrid');grid.innerHTML='';const arr=JSON.parse(localStorage.getItem('doodleGallery')||'[]');if(!arr.length)grid.innerHTML='<div class="empty">还没有保存的画</div>';arr.forEach((src,i)=>{const img=document.createElement('img');img.src=src;img.title='长按删除';let t=null;img.addEventListener('pointerdown',()=>{t=setTimeout(()=>{if(confirm('删掉这张画吗？')){arr.splice(i,1);localStorage.setItem('doodleGallery',JSON.stringify(arr));document.getElementById('btnGallery').click();galleryEl.style.display='flex'}},900)});['pointerup','pointerleave'].forEach(ev=>img.addEventListener(ev,()=>{if(t)clearTimeout(t)}));grid.appendChild(img)});galleryEl.style.display='flex'};
 document.getElementById('btnCloseGallery').onclick=()=>galleryEl.style.display='none';
 document.addEventListener('gesturestart',e=>e.preventDefault());
