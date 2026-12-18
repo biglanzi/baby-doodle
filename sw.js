@@ -1,16 +1,16 @@
 // 宝宝涂鸦离线缓存：首次联网打开时把页面和全部图片存下来，之后没网（飞行模式）也能玩。
 // 改版时把 CACHE 版本号 +1，旧缓存会被清掉。
-const CACHE='doodle-v17';
+const CACHE='doodle-v18';
 const ASSETS=['/doodle/',
 '/doodle/icon-180.png?v=3',
 '/doodle/icon-512.png?v=3',
-'/doodle/img/stamp-jiejie.png?v=2',
-'/doodle/img/stamp-meimei.png?v=2',
-'/doodle/img/stamp-blue.png?v=3',
-'/doodle/img/stamp-pink.png?v=2',
-'/doodle/img/stamp-cream.png?v=2',
-'/doodle/img/stamp-beige.png?v=2',
-'/doodle/img/stamp-hongbao.png?v=2',
+'/doodle/img/stamp-jiejie.png?v=3',
+'/doodle/img/stamp-meimei.png?v=3',
+'/doodle/img/stamp-blue.png?v=4',
+'/doodle/img/stamp-pink.png?v=3',
+'/doodle/img/stamp-cream.png?v=3',
+'/doodle/img/stamp-beige.png?v=3',
+'/doodle/img/stamp-hongbao.png?v=3',
 '/doodle/img/apple-line.jpg?v=9',
 '/doodle/img/apple.jpg?v=9',
 '/doodle/img/bajie-line.jpg?v=9',
