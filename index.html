@@ -55,6 +55,7 @@ button{font-family:inherit;border:none;cursor:pointer;background:none}
 .toolBtn.sel{background:#FFD93D;box-shadow:0 0 0 3px #E64980 inset}
 .stampBtn{width:52px;height:52px;min-width:52px;border-radius:16px;background:#FFF0F6;font-size:30px;display:flex;align-items:center;justify-content:center}
 .stampBtn.sel{background:#FFD93D;box-shadow:0 0 0 3px #E64980 inset}
+.stampBtn img{width:44px;height:44px;border-radius:50%;pointer-events:none;display:block}
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:18px}
 .panel{background:#fff;border-radius:28px;padding:22px;width:min(92vw,520px);max-height:86vh;overflow-y:auto;text-align:center}
 .panel h2{margin:4px 0 14px;font-size:24px;color:#333}
@@ -501,7 +502,7 @@ function tracePaths(id){
 
 /* ---------- UI build ---------- */
 const COLORS=['#FF3B30','#FF9F1C','#FFD93D','#6BCB77','#4D96FF','#9B5DE5','#FF6B9D','#222222'];
-const STAMPS=['⭐','❤️','🌸','🐱','🐰','🐵','🐷','🌈'];
+const STAMPS=[{img:'img/stamp-jiejie.png?v=1'},{img:'img/stamp-meimei.png?v=1'},'⭐','❤️','🌸','🐱','🐰','🐵','🐷','🌈'];
 const homeEl=document.getElementById('home'),appEl=document.getElementById('app');
 const picStrip=document.getElementById('picStrip'),colorRow=document.getElementById('colorRow'),toolRow=document.getElementById('toolRow'),sizeRow=document.getElementById('sizeRow');
 
@@ -537,7 +538,7 @@ function buildToolbar(){
   addSizeSlider(sizeRow);
   const pen=document.createElement('button');pen.className='toolBtn'+(tool==='pen'?' sel':'');pen.textContent='🖍️';pen.onclick=()=>{tool='pen';stamp=null;sndClick();buildToolbar()};toolRow.appendChild(pen);
   const er=document.createElement('button');er.className='toolBtn'+(tool==='eraser'?' sel':'');er.textContent='🧽';er.onclick=()=>{tool='eraser';stamp=null;sndClick();buildToolbar()};toolRow.appendChild(er);
-  if(mode==='free'){STAMPS.forEach(s=>{const b=document.createElement('button');b.className='stampBtn'+(stamp===s?' sel':'');b.textContent=s;b.onclick=()=>{stamp=s;tool='stamp';sndClick();buildToolbar()};toolRow.appendChild(b)})}
+  if(mode==='free'){STAMPS.forEach(s=>{const b=document.createElement('button');b.className='stampBtn'+(stamp===s?' sel':'');if(typeof s==='object'){const im=document.createElement('img');im.src=s.img;b.appendChild(im);loadImg(s.img)}else b.textContent=s;b.onclick=()=>{stamp=s;tool='stamp';sndClick();buildToolbar()};toolRow.appendChild(b)})}
   const un=document.createElement('button');un.className='toolBtn';un.textContent='↩️';un.onclick=undo;toolRow.appendChild(un);
   const cl=document.createElement('button');cl.className='toolBtn';cl.textContent='🗑️';let ct=null;cl.onpointerdown=()=>{ct=setTimeout(()=>{pushUndo();dx.clearRect(0,0,W,H);sndPop();ct=null},800)};cl.onpointerup=cl.onpointerleave=()=>{if(ct){clearTimeout(ct);ct=null}};toolRow.appendChild(cl);
 }
@@ -607,7 +608,7 @@ function strokeTo(p){
 }
 let revealTick=0;
 drawC.addEventListener('pointerdown',e=>{e.preventDefault();if(e.pointerType==='touch'&&penActive)return;if(e.pointerType==='pen')penActive=true;curPointerType=e.pointerType;curPressure=e.pressure||0;drawC.setPointerCapture(e.pointerId);const p=getPt(e);
-  if(mode==='free'&&tool==='stamp'&&stamp){pushUndo();dx.save();dx.font='110px sans-serif';dx.textAlign='center';dx.textBaseline='middle';dx.fillText(stamp,p.x,p.y);dx.restore();sndPop();return}
+  if(mode==='free'&&tool==='stamp'&&stamp){pushUndo();if(typeof stamp==='object'){const src=stamp.img;whenImg(src,()=>{const im=IMGS[src].im;dx.drawImage(im,p.x-110,p.y-110,220,220)})}else{dx.save();dx.font='110px sans-serif';dx.textAlign='center';dx.textBaseline='middle';dx.fillText(stamp,p.x,p.y);dx.restore()}sndPop();return}
   if(mode!=='magic')pushUndo();drawing=true;lastPt=p;strokeTo(p)});
 drawC.addEventListener('pointermove',e=>{if(!drawing)return;e.preventDefault();curPressure=e.pressure||0;curPointerType=e.pointerType;const p=getPt(e);strokeTo(p);
   if(mode==='magic'){if(++revealTick%12===0)checkReveal()}
