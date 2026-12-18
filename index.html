@@ -55,7 +55,7 @@ button{font-family:inherit;border:none;cursor:pointer;background:none}
 .toolBtn.sel{background:#FFD93D;box-shadow:0 0 0 3px #E64980 inset}
 .stampBtn{width:52px;height:52px;min-width:52px;border-radius:16px;background:#FFF0F6;font-size:30px;display:flex;align-items:center;justify-content:center}
 .stampBtn.sel{background:#FFD93D;box-shadow:0 0 0 3px #E64980 inset}
-.stampBtn img{width:44px;height:44px;border-radius:50%;pointer-events:none;display:block}
+.stampBtn img{width:44px;height:44px;border-radius:12px;pointer-events:none;display:block}
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:18px}
 .panel{background:#fff;border-radius:28px;padding:22px;width:min(92vw,520px);max-height:86vh;overflow-y:auto;text-align:center}
 .panel h2{margin:4px 0 14px;font-size:24px;color:#333}
@@ -502,7 +502,7 @@ function tracePaths(id){
 
 /* ---------- UI build ---------- */
 const COLORS=['#FF3B30','#FF9F1C','#FFD93D','#6BCB77','#4D96FF','#9B5DE5','#FF6B9D','#222222'];
-const STAMPS=[{img:'img/stamp-jiejie.png?v=1'},{img:'img/stamp-meimei.png?v=1'},{img:'img/stamp-blue.png?v=2'},{img:'img/stamp-pink.png?v=1'},{img:'img/stamp-cream.png?v=1'},{img:'img/stamp-beige.png?v=1'},{img:'img/stamp-hongbao.png?v=1'},'⭐','❤️','🌸','🐱','🐰','🐵','🐷','🌈'];
+const STAMPS=[{img:'img/stamp-jiejie.png?v=2'},{img:'img/stamp-meimei.png?v=2'},{img:'img/stamp-blue.png?v=3'},{img:'img/stamp-pink.png?v=2'},{img:'img/stamp-cream.png?v=2'},{img:'img/stamp-beige.png?v=2'},{img:'img/stamp-hongbao.png?v=2'},'⭐','❤️','🌸','🐱','🐰','🐵','🐷','🌈'];
 const homeEl=document.getElementById('home'),appEl=document.getElementById('app');
 const picStrip=document.getElementById('picStrip'),colorRow=document.getElementById('colorRow'),toolRow=document.getElementById('toolRow'),sizeRow=document.getElementById('sizeRow');
 
