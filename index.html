@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="icon-180.png?v=3">
 <link rel="icon" type="image/png" href="icon-512.png?v=3">
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:none}
 html,body{margin:0;padding:0;height:100%;overflow:hidden;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#FFF7E0;touch-action:none;overscroll-behavior:none}
 button{font-family:inherit;border:none;cursor:pointer;background:none}
 #home{position:fixed;inset:0;display:flex;padding-top:env(safe-area-inset-top);box-sizing:border-box;flex-direction:column;align-items:center;justify-content:center;gap:4vmin;padding:4vmin;background:linear-gradient(160deg,#FFE29A,#FFB8D9 55%,#A8E6FF)}
@@ -97,14 +97,20 @@ html,body{touch-action:none;overscroll-behavior:none}
 
 /* landscape (iPad): use the side blank space — colors left, tools+stamps right */
 @media (orientation:landscape) and (min-width:900px){
-  #canvasWrap{margin:10px 148px}
+  #canvasWrap{margin:10px 200px 10px 128px}
   #toolbar{position:absolute;inset:0;background:none;box-shadow:none;padding:0;pointer-events:none}
-  #colorRow{position:absolute;left:14px;top:50%;transform:translateY(-50%);flex-direction:column;gap:12px;overflow:visible;background:rgba(255,255,255,.88);border-radius:30px;padding:16px 10px;box-shadow:0 4px 14px rgba(0,0,0,.10);pointer-events:auto}
-  #toolRow{position:absolute;right:14px;top:50%;transform:translateY(-50%);display:grid !important;grid-template-columns:repeat(2,52px);gap:8px;overflow:visible;background:rgba(255,255,255,.88);border-radius:26px;padding:12px;box-shadow:0 4px 14px rgba(0,0,0,.10);pointer-events:auto;justify-content:center}
+  #colorRow{position:absolute;left:38px;top:50%;transform:translateY(calc(-50% + 32px));flex-direction:column;gap:12px;overflow:visible;background:rgba(255,255,255,.92);border-radius:32px;padding:16px 11px;box-shadow:0 6px 20px rgba(180,120,40,.16);pointer-events:auto}
+  .colorDot{width:48px;height:48px;min-width:48px;border-color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.14)}
+  #toolRow{position:absolute;right:20px;top:50%;transform:translateY(calc(-50% + 32px));display:grid !important;grid-template-columns:repeat(3,46px);gap:7px;overflow:visible;background:rgba(255,255,255,.92);border-radius:26px;padding:11px;box-shadow:0 6px 20px rgba(180,120,40,.16);pointer-events:auto;justify-content:center}
   #sizeRow{grid-column:1/-1;justify-content:center}
-  .sizeSlider{height:52px;padding:6px 8px;gap:4px;max-width:112px}
-  .sizeSlider input[type=range]{width:38px}
+  .sizeSlider{height:54px;padding:6px 10px;gap:6px}
+  .sizeSlider .dotEnd:first-child{display:none}
+  .sizeSlider input[type=range]{width:72px;height:14px}
+  .sizeSlider input[type=range]::-webkit-slider-thumb{width:32px;height:32px;border-width:4px}
+  .sizeSlider input[type=range]::-moz-range-thumb{width:28px;height:28px;border-width:4px}
   .prevBox{width:26px;height:26px}
+  .toolBtn,.stampBtn{width:46px;height:46px;min-width:46px;font-size:24px;border-radius:14px}
+  .stampBtn img{width:38px;height:38px;border-radius:10px}
 }
 </style>
 </head>
@@ -165,6 +171,7 @@ html,body{touch-action:none;overscroll-behavior:none}
 
 <script>
 "use strict";
+document.addEventListener("gesturestart",function(e){e.preventDefault()});document.addEventListener("dblclick",function(e){e.preventDefault()});
 if(window.CanvasRenderingContext2D&&!CanvasRenderingContext2D.prototype.roundRect){CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){r=Math.min(r,w/2,h/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath();return this}}
 const W=1000,H=750;
 const baseC=document.getElementById('baseCanvas'),drawC=document.getElementById('drawCanvas');
