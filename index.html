@@ -628,7 +628,7 @@ function strokeTo(p){
 }
 let revealTick=0;
 drawC.addEventListener('pointerdown',e=>{e.preventDefault();if(e.pointerType==='touch'&&penActive)return;if(e.pointerType==='pen')penActive=true;curPointerType=e.pointerType;curPressure=e.pressure||0;drawC.setPointerCapture(e.pointerId);const p=getPt(e);
-  if(mode==='free'&&tool==='stamp'&&stamp){pushUndo();if(typeof stamp==='object'){const src=stamp.img;whenImg(src,()=>{const im=IMGS[src].im;dx.drawImage(im,p.x-110,p.y-110,220,220)})}else{dx.save();dx.font='110px sans-serif';dx.textAlign='center';dx.textBaseline='middle';dx.fillText(stamp,p.x,p.y);dx.restore()}sndPop();return}
+  if(mode==='free'&&tool==='stamp'&&stamp){pushUndo();const ss=Math.round(110+brushSize*4.5);if(typeof stamp==='object'){const src=stamp.img;whenImg(src,()=>{const im=IMGS[src].im;dx.drawImage(im,p.x-ss/2,p.y-ss/2,ss,ss)})}else{dx.save();dx.font=Math.round(ss/2)+'px sans-serif';dx.textAlign='center';dx.textBaseline='middle';dx.fillText(stamp,p.x,p.y);dx.restore()}sndPop();return}
   if(mode!=='magic')pushUndo();drawing=true;lastPt=p;strokeTo(p)});
 drawC.addEventListener('pointermove',e=>{if(!drawing)return;e.preventDefault();curPressure=e.pressure||0;curPointerType=e.pointerType;const p=getPt(e);strokeTo(p);
   if(mode==='magic'){if(++revealTick%12===0)checkReveal()}
