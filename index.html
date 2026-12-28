@@ -97,20 +97,20 @@ html,body{touch-action:none;overscroll-behavior:none}
 
 /* landscape (iPad): use the side blank space — colors left, tools+stamps right */
 @media (orientation:landscape) and (min-width:900px){
-  #canvasWrap{margin:10px 200px 10px 128px}
+  #canvasWrap{margin:10px 220px 10px 134px}
   #toolbar{position:absolute;inset:0;background:none;box-shadow:none;padding:0;pointer-events:none}
-  #colorRow{position:absolute;left:38px;top:50%;transform:translateY(calc(-50% + 32px));flex-direction:column;gap:12px;overflow:visible;background:rgba(255,255,255,.92);border-radius:32px;padding:16px 11px;box-shadow:0 6px 20px rgba(180,120,40,.16);pointer-events:auto}
+  #colorRow{position:absolute;left:54px;top:100px;flex-direction:column;gap:12px;overflow:visible;background:rgba(255,255,255,.92);border-radius:32px;padding:16px 11px;box-shadow:0 6px 20px rgba(180,120,40,.16);pointer-events:auto}
   .colorDot{width:48px;height:48px;min-width:48px;border-color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.14)}
-  #toolRow{position:absolute;right:20px;top:50%;transform:translateY(calc(-50% + 32px));display:grid !important;grid-template-columns:repeat(3,46px);gap:7px;overflow:visible;background:rgba(255,255,255,.92);border-radius:26px;padding:11px;box-shadow:0 6px 20px rgba(180,120,40,.16);pointer-events:auto;justify-content:center}
-  #sizeRow{grid-column:1/-1;justify-content:center}
-  .sizeSlider{height:54px;padding:6px 10px;gap:6px}
-  .sizeSlider .dotEnd:first-child{display:none}
-  .sizeSlider input[type=range]{width:72px;height:14px}
+  #toolRow{position:absolute;right:20px;top:100px;display:grid !important;grid-template-columns:repeat(3,52px);gap:7px;overflow:visible;background:rgba(255,255,255,.92);border-radius:26px;padding:11px;box-shadow:0 6px 20px rgba(180,120,40,.16);pointer-events:auto;justify-content:center}
+  #toolRow:not(:has(.toolBtn)){background:none;box-shadow:none;padding:0}
+  #sizeRow{position:fixed;right:20px;bottom:18px;width:192px;background:rgba(255,255,255,.92);border-radius:22px;padding:10px;box-shadow:0 6px 20px rgba(180,120,40,.16);pointer-events:auto;justify-content:center}
+  .sizeSlider{height:56px;padding:6px 12px;gap:8px;width:100%}
+  .sizeSlider input[type=range]{flex:1;width:auto;min-width:0;height:14px}
   .sizeSlider input[type=range]::-webkit-slider-thumb{width:32px;height:32px;border-width:4px}
   .sizeSlider input[type=range]::-moz-range-thumb{width:28px;height:28px;border-width:4px}
   .prevBox{width:26px;height:26px}
-  .toolBtn,.stampBtn{width:46px;height:46px;min-width:46px;font-size:24px;border-radius:14px}
-  .stampBtn img{width:38px;height:38px;border-radius:10px}
+  .toolBtn,.stampBtn{width:52px;height:52px;min-width:52px;font-size:28px;border-radius:15px}
+  .stampBtn img{width:44px;height:44px;border-radius:11px}
 }
 </style>
 </head>
