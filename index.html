@@ -94,6 +94,18 @@ button{font-family:inherit;border:none;cursor:pointer;background:none}
 }
 html,body{touch-action:none;overscroll-behavior:none}
 #sizeRow{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+
+/* landscape (iPad): use the side blank space — colors left, tools+stamps right */
+@media (orientation:landscape) and (min-width:900px){
+  #canvasWrap{margin:10px 148px}
+  #toolbar{position:absolute;inset:0;background:none;box-shadow:none;padding:0;pointer-events:none}
+  #colorRow{position:absolute;left:14px;top:50%;transform:translateY(-50%);flex-direction:column;gap:12px;overflow:visible;background:rgba(255,255,255,.88);border-radius:30px;padding:16px 10px;box-shadow:0 4px 14px rgba(0,0,0,.10);pointer-events:auto}
+  #toolRow{position:absolute;right:14px;top:50%;transform:translateY(-50%);display:grid !important;grid-template-columns:repeat(2,52px);gap:8px;overflow:visible;background:rgba(255,255,255,.88);border-radius:26px;padding:12px;box-shadow:0 4px 14px rgba(0,0,0,.10);pointer-events:auto;justify-content:center}
+  #sizeRow{grid-column:1/-1;justify-content:center}
+  .sizeSlider{height:52px;padding:6px 8px;gap:4px;max-width:112px}
+  .sizeSlider input[type=range]{width:38px}
+  .prevBox{width:26px;height:26px}
+}
 </style>
 </head>
 <body>
@@ -502,7 +514,7 @@ function tracePaths(id){
 
 /* ---------- UI build ---------- */
 const COLORS=['#FF3B30','#FF9F1C','#FFD93D','#6BCB77','#4D96FF','#9B5DE5','#FF6B9D','#222222'];
-const STAMPS=[{img:'img/stamp-jiejie.png?v=5'},{img:'img/stamp-meimei.png?v=5'},{img:'img/stamp-blue.png?v=6'},{img:'img/stamp-pink.png?v=5'},{img:'img/stamp-cream.png?v=5'},{img:'img/stamp-beige.png?v=5'},{img:'img/stamp-hongbao.png?v=5'},'⭐','❤️','🌸','🐱','🐰','🐵','🐷','🌈'];
+const STAMPS=[{img:'img/stamp-jiejie.png?v=6'},{img:'img/stamp-meimei.png?v=6'},{img:'img/stamp-blue.png?v=7'},{img:'img/stamp-pink.png?v=6'},{img:'img/stamp-cream.png?v=6'},{img:'img/stamp-beige.png?v=6'},{img:'img/stamp-hongbao.png?v=6'},'⭐','❤️','🌸','🐱','🐰','🐵','🐷','🌈'];
 const homeEl=document.getElementById('home'),appEl=document.getElementById('app');
 const picStrip=document.getElementById('picStrip'),colorRow=document.getElementById('colorRow'),toolRow=document.getElementById('toolRow'),sizeRow=document.getElementById('sizeRow');
 
