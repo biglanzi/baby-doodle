@@ -97,16 +97,16 @@ html,body{touch-action:none;overscroll-behavior:none}
 
 /* landscape (iPad): use the side blank space — colors left, tools+stamps right */
 @media (orientation:landscape) and (min-width:900px){
-  #canvasWrap{margin:10px 220px 10px 134px}
+  #canvasWrap{margin:10px 294px 10px 134px}
   #toolbar{position:absolute;inset:0;background:none;box-shadow:none;padding:0;pointer-events:none}
   #colorRow{position:absolute;left:54px;top:100px;flex-direction:column;gap:12px;overflow:visible;background:rgba(255,255,255,.92);border-radius:32px;padding:16px 11px;box-shadow:0 6px 20px rgba(180,120,40,.16);pointer-events:auto}
   .colorDot{width:48px;height:48px;min-width:48px;border-color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.14)}
   #toolRow{position:absolute;right:20px;top:100px;display:grid !important;grid-template-columns:repeat(3,52px);gap:7px;overflow:visible;background:rgba(255,255,255,.92);border-radius:26px;padding:11px;box-shadow:0 6px 20px rgba(180,120,40,.16);pointer-events:auto;justify-content:center}
   #toolRow:not(:has(.toolBtn)){background:none;box-shadow:none;padding:0}
-  #sizeRow{position:fixed;right:20px;top:536px;width:192px;height:200px;background:rgba(255,255,255,.92);border-radius:22px;padding:10px;box-shadow:0 6px 20px rgba(180,120,40,.16);pointer-events:auto;justify-content:center}
+  #sizeRow{position:fixed;right:216px;top:100px;width:64px;height:428px;background:rgba(255,255,255,.92);border-radius:22px;padding:10px;box-shadow:0 6px 20px rgba(180,120,40,.16);pointer-events:auto;justify-content:center}
   .sizeSlider{height:100%;padding:10px 12px;gap:2px;width:100%;flex-direction:column;justify-content:center}
   .sizeSlider .dotEnd{display:none}
-  .sizeSlider input[type=range]{flex:none;width:142px;height:14px;transform:rotate(-90deg);margin:58px 0}
+  .sizeSlider input[type=range]{flex:none;width:332px;height:14px;transform:rotate(-90deg);margin:152px 0}
   .sizeSlider input[type=range]::-webkit-slider-thumb{width:32px;height:32px;border-width:4px}
   .sizeSlider input[type=range]::-moz-range-thumb{width:28px;height:28px;border-width:4px}
   .prevBox{width:26px;height:26px}
